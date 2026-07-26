@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSPU Evening Melody - စာပေနှင့် အနုပညာအသင်း</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d69e2e;
+            --accent: #2b6cb0;
+            --bg-light: #f7fafc;
+            --text-dark: #2d3748;
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pyidaungsu', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 0.8rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.88), rgba(26, 54, 93, 0.88)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: clamp(120px, 15vh, 160px) 20px clamp(50px, 8vh, 80px);
+            text-align: center;
+        }
+
+        .hero h3 {
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.6rem, 5vw, 2.6rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            word-wrap: break-word;
+        }
+
+        .event-meta-badge {
+            display: inline-block;
+            background: rgba(214, 158, 46, 0.2);
+            border: 1px solid var(--secondary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.85rem, 2vw, 1.05rem);
+            max-width: 100%;
+        }
+
+        .free-tag {
+            background: #e53e3e;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        section {
+            padding: clamp(40px, 8vw, 60px) clamp(5%, 8vw, 8%);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: clamp(25px, 5vw, 40px);
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 25%;
+        }
+
+        .about-card {
+            background: white;
+            padding: clamp(20px, 4vw, 30px);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 22px 18px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .schedule-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 20px;
+        }
+
+        .schedule-card {
+            background: white;
+            padding: 22px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .schedule-card i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: clamp(20px, 4vw, 30px);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+            word-wrap: break-word;
+        }
+
+        .contact-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #000000;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: transform 0.2s, background-color 0.2s;
+            font-size: 0.9rem;
+            max-width: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            background: #222222;
+        }
+
+        .venue-img-container {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: #f1f5f9;
+        }
+
+        .venue-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            nav {
+                padding: 0.8rem 4%;
+            }
+            .nav-links {
+                gap: 12px;
+            }
+            .nav-links a {
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 12px 15px;
+            }
+            .nav-links {
+                gap: 8px;
+                justify-content: center;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 3px 8px;
+                background: rgba(255,255,255,0.08);
+                border-radius: 4px;
+            }
+            .hero {
+                padding-top: 135px;
+            }
+            .event-meta-badge {
+                padding: 8px 12px;
+                line-height: 1.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 35px 15px;
+            }
+            .about-card, .feature-card, .schedule-card, .contact-card {
+                padding: 18px 15px;
+            }
+            .social-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-music"></i> NSPU Literature & Art Club
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About Event</a></li>
+            <li><a href="#schedule">Event Schedule</a></li>
+            <li><a href="#venue">Contact & Venue Map</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h3>Naypyitaw State Polytechnic University</h3>
+        <p style="margin-bottom: 8px;">စာပေနှင့် အနုပညာအသင်းမှ ကြီးမှူးကျင်းပသော</p>
+        <h1>"NSPU Evening Melody"</h1>
+        
+        <div class="event-meta-badge">
+            <i class="far fa-calendar-alt"></i> August 5, 2026 | <i class="far fa-clock"></i> 2:30 PM
+        </div>
+        <br>
+        <div class="free-tag">
+            <i class="fas fa-ticket-alt"></i> ဝင်ကြေးအခမဲ့ (Free Admission)
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>About Event</h2>
+        </div>
+        <div class="about-card">
+            <p>
+                Naypyitaw State Polytechnic University စာပေနှင့် အနုပညာအသင်းမှ ကြီးမှူးကျင်းပသော <strong>"NSPU Evening Melody"</strong> တေးဂီတနှင့် စာပေဖျော်ဖြေပွဲကြီးသို့ NSPU မှ ဆရာ/ဆရာမများ၊ ဝန်ထမ်းမိသားစုများ၊ ကျောင်းသား/ကျောင်းသူများနှင့် စိတ်ပါဝင်စားသူ မည်သူမဆို အခမဲ့ လာရောက်ဆင်နွှဲနိုင်ပါရန် နွေးထွေးစွာ ဖိတ်ခေါ်အပ်ပါသည်။
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-guitar"></i>
+                <h3>Music Club</h3>
+                <p>Music Club မှ တေးဂီတ သီဆိုဖျော်ဖြေခြင်းများ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Literature Club</h3>
+                <p>Literature Club မှ ကဗျာရွတ်ဖတ်ပွဲများ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-running"></i>
+                <h3>Dance Club</h3>
+                <p>Dance Club မှ တက်ကြွလှပသော ကပြဖျော်ဖြေမှုများ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gift"></i>
+                <h3>Lucky Draw</h3>
+                <p>စာပေနှင့် အနုပညာအသင်းမှ ကံစမ်းဆုမဲများ ဖောက်ပေးခြင်း</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" style="background: #edf2f7;">
+        <div class="section-title">
+            <h2>Event Schedule</h2>
+            <p>ပွဲစဉ်အစီအစဉ်</p>
+        </div>
+        <div class="schedule-overview">
+            <div class="schedule-card">
+                <i class="fas fa-door-open"></i>
+                <div>
+                    <h4>အခမ်းအနား စတင်ခြင်း</h4>
+                    <p>ဧည့်သည်တော်များ နေရာယူခြင်းနှင့် ပွဲအစီအစဉ် စတင်ဖွင့်လှစ်ခြင်း</p>
+                </div>
+            </div>
+            <div class="schedule-card">
+                <i class="fas fa-book-reader"></i>
+                <div>
+                    <h4>ကဗျာရွတ်ဖတ်ခြင်း အစီအစဉ်</h4>
+                    <p>Literature Club မှ စာပေအနုပညာ ကဗျာရွတ်ဆို တင်ဆက်မှုများ</p>
+                </div>
+            </div>
+            <div class="schedule-card">
+                <i class="fas fa-microphone-alt"></i>
+                <div>
+                    <h4>တေးဂီတနှင့် အကဖျော်ဖြေမှုများ</h4>
+                    <p>Music Club နှင့် Dance Club တို့၏ အလှည့်ကျ ဖျော်ဖြေတင်ဆက်မှုများ</p>
+                </div>
+            </div>
+            <div class="schedule-card">
+                <i class="fas fa-trophy"></i>
+                <div>
+                    <h4>ကံစမ်းဆုမဲ ဖောက်ပေးခြင်း</h4>
+                    <p>တက်ရောက်လာသူများအတွက် စာပေနှင့် အနုပညာအသင်းမှ ကံစမ်းမဲအစီအစဉ်</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="venue">
+        <div class="section-title">
+            <h2>Contact & Venue Map</h2>
+        </div>
+        <div class="contact-container">
+            
+            <div class="contact-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Venue Information</h3>
+                <div class="contact-item">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <strong>Venue:</strong><br>
+                        NSPU Recreation Center Indoor Hall
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong>Organizer:</strong><br>
+                        NSPU စာပေနှင့် အနုပညာအသင်း
+                    </div>
+                </div>
+                <div class="venue-img-container">
+                    <img src="hall-layout.jpg" alt="Indoor Hall Architectural Diagram - NSPU Evening Melody">
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3><i class="fas fa-headset"></i> Contact Details</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Contact:</strong><br>
+                        <a href="tel:+959691951159" style="color: inherit; text-decoration: none;">+95 9 691 951 159</a><br>
+                        <a href="tel:+959453767833" style="color: inherit; text-decoration: none;">+95 9 453 767 833</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:thuheinhtet422@gmail.com" style="color: inherit; text-decoration: none;">thuheinhtet422@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3><i class="fab fa-tiktok"></i> TikTok Channels</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">ပွဲဆိုင်ရာ သတင်းအချက်အလက်များကို အောက်ပါ TikTok link များတွင် ကြည့်ရှုနိုင်ပါသည်။</p>
+                
+                <a href="https://www.tiktok.com/@nspuofficial?_r=1&_t=ZS-98MFk7t7A2B" target="_blank" class="social-btn">
+                    <i class="fab fa-tiktok"></i> NSPU Entertainment
+                </a>
+                <br>
+                <a href="https://www.tiktok.com/@nspuliteratureclub?_r=1&_t=ZS-98MFnlCN8vy" target="_blank" class="social-btn">
+                    <i class="fab fa-tiktok"></i> NSPU Literature Club
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NSPU Literature & Art Club. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
